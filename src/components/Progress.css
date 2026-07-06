@@ -1,0 +1,172 @@
+.date-header {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 1.2rem;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  opacity: 0.5;
+}
+
+.stat-card.green::before { background: var(--green); }
+.stat-card.purple::before { background: var(--purple); }
+.stat-card.orange::before { background: var(--orange); }
+.stat-card.blue::before { background: var(--blue); }
+
+.stat-val {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-val.green { color: var(--green); text-shadow: 0 0 30px var(--green-glow); }
+.stat-val.purple { color: var(--purple); }
+.stat-val.orange { color: var(--orange); }
+.stat-val.blue { color: var(--blue); }
+
+.stat-lbl {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.bar-card {
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin-bottom: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.bar-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.bar-bg {
+  background: var(--bg-3);
+  border-radius: 20px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 6px;
+  border-radius: 20px;
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+.green-fill {
+  background: linear-gradient(90deg, var(--green-dim), var(--green));
+  box-shadow: 0 0 8px var(--green-glow);
+}
+
+.purple-fill {
+  background: linear-gradient(90deg, #6C5CE7, var(--purple));
+}
+
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 1.2rem;
+}
+
+.week-day {
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 10px 4px;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.week-day.today {
+  background: var(--green-bg);
+  border-color: var(--border-accent);
+  box-shadow: 0 0 16px rgba(0,229,160,0.1);
+}
+
+.week-day-name {
+  font-size: 9px;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 5px;
+}
+
+.week-day-pct {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.week-day.today .week-day-name { color: var(--green); }
+.week-day.today .week-day-pct { color: var(--green); text-shadow: 0 0 20px var(--green-glow); }
+
+.motivational-card {
+  background: var(--green-bg);
+  border: 0.5px solid var(--border-accent);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.motivational-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+}
+
+.motivational-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 30px var(--green-glow);
+}

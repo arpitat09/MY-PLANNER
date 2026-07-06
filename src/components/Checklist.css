@@ -1,0 +1,167 @@
+.progress-card {
+  background: var(--card);
+  border: 0.5px solid var(--border-accent);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 1.2rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.progress-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+  opacity: 0.5;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.progress-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.progress-count {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--green);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-shadow: 0 0 30px var(--green-glow);
+}
+
+.progress-bar-bg {
+  background: var(--bg-3);
+  border-radius: 20px;
+  height: 6px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-bar-fill {
+  height: 6px;
+  background: linear-gradient(90deg, var(--green-dim), var(--green));
+  border-radius: 20px;
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 0 10px var(--green-glow);
+}
+
+.progress-msg {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.cl-items { margin-bottom: 1rem; }
+
+.cl-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  margin-bottom: 7px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: var(--shadow-sm);
+}
+
+.cl-item:hover {
+  background: var(--card-hover);
+  border-color: var(--border-strong);
+  transform: translateX(3px);
+}
+
+.cl-item:active { transform: scale(0.99); }
+.cl-item.done { opacity: 0.4; }
+.cl-item.done:hover { transform: none; }
+
+.chk-box {
+  width: 22px; height: 22px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.chk-box.checked {
+  background: var(--green);
+  border-color: var(--green);
+  box-shadow: 0 0 12px var(--green-glow);
+  transform: scale(1.1);
+}
+
+.chk-tick {
+  color: #000;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.cl-body { flex: 1; min-width: 0; }
+
+.cl-label {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.cl-label.done-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.cl-time {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 3px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.del-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 3px 5px;
+  border-radius: var(--radius-xs);
+  flex-shrink: 0;
+  opacity: 0;
+  transition: all 0.15s;
+}
+
+.cl-item:hover .del-btn { opacity: 1; }
+.del-btn:hover { color: var(--orange); background: var(--orange-bg); }
+
+.reset-btn {
+  width: 100%;
+  padding: 13px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.reset-btn:hover { color: var(--orange); border-color: var(--orange-bg); background: var(--orange-bg); }

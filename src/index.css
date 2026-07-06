@@ -1,0 +1,95 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --green: #00E5A0;
+  --green-dim: #00C48A;
+  --green-glow: rgba(0,229,160,0.25);
+  --green-bg: rgba(0,229,160,0.08);
+  --orange: #FF6B4A;
+  --orange-bg: rgba(255,107,74,0.1);
+  --purple: #A78BFA;
+  --purple-bg: rgba(167,139,250,0.1);
+  --blue: #60A5FA;
+  --blue-bg: rgba(96,165,250,0.1);
+  --amber: #FBBF24;
+  --amber-bg: rgba(251,191,36,0.1);
+  --pink: #F472B6;
+  --pink-bg: rgba(244,114,182,0.1);
+  --gray: #94A3B8;
+  --gray-bg: rgba(148,163,184,0.08);
+
+  --bg: #0A0A12;
+  --bg-2: #0F0F1A;
+  --bg-3: #141420;
+  --card: #161622;
+  --card-2: #1C1C2E;
+  --card-hover: #202030;
+  --border: rgba(255,255,255,0.06);
+  --border-strong: rgba(255,255,255,0.1);
+  --border-accent: rgba(0,229,160,0.2);
+  --text: #F0F0FF;
+  --text-secondary: #8888AA;
+  --text-muted: #44445A;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.6), 0 0 0 0.5px rgba(255,255,255,0.04);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.6), 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-green: 0 4px 20px rgba(0,229,160,0.3);
+  --radius: 20px;
+  --radius-sm: 14px;
+  --radius-xs: 9px;
+  --nav-height: 76px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro Display', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+  border: 0.5px solid var(--border-strong);
+  background: var(--card);
+  font-family: inherit;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--text);
+  transition: all 0.18s cubic-bezier(0.4,0,0.2,1);
+}
+button:hover { background: var(--card-hover); }
+button:active { transform: scale(0.97); opacity: 0.85; }
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: 14px;
+  border: 0.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  width: 100%;
+  background: var(--card-2);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-glow);
+}
+input::placeholder { color: var(--text-muted); }
+textarea { resize: none; height: 68px; }
+select option { background: var(--card-2); }
+
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin: 1.4rem 0 0.6rem;
+}
