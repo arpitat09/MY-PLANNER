@@ -28,6 +28,9 @@
 - ✅ **Checklist** — Daily habit tracker with animated progress bar
 - ➕ **Add Tasks** — Custom tasks with colour picker, time, category, and alarms
 - 📊 **Progress Tracker** — Stats, completion percentage, and weekly overview
+- 🎓 **Course Tracker** — Manage courses, lesson totals, completion percentage, and target dates
+- 📝 **Study Sessions** — Log study time, lessons completed, coding problems, topics, and notes
+- 📅 **Yearly Learning History** — Review annual totals, month-by-month study time, and individual sessions
 - 🔔 **Browser Notifications** — Alarm reminders for your tasks
 - 💾 **Auto Save** — All data saved automatically with localStorage
 - 🔄 **Daily Reset** — Checklist resets fresh every morning automatically
@@ -94,7 +97,9 @@ my-planner-app/
 │   │   ├── AddTask.js         # Add custom tasks and checklist items
 │   │   ├── AddTask.css
 │   │   ├── Progress.js        # Stats and weekly overview
-│   │   └── Progress.css
+│   │   ├── Progress.css
+│   │   ├── CourseTracker.js   # Courses, study logs, and yearly analytics
+│   │   └── CourseTracker.css
 │   └── utils/
 │       ├── data.js            # Default tasks and checklist data
 │       └── storage.js         # localStorage hooks and alarm utility
