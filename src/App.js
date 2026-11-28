@@ -29,7 +29,7 @@ const INITIAL_COURSES = [
     platform: 'Udemy',
     category: 'Programming & DSA',
     instructor: '',
-    startDate: '2026-11-28',
+    startDate: '',
     targetDate: '2027-01-31',
     totalLessons: 148,
     completedLessons: 3,
