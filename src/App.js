@@ -15,7 +15,7 @@ const INITIAL_COURSES = [
     platform: 'Udemy',
     category: 'Web Development',
     instructor: '',
-    startDate: '2026-11-28',
+    startDate: '',
     targetDate: '2027-01-31',
     totalLessons: 374,
     completedLessons: 24,
@@ -86,7 +86,7 @@ function App() {
     id: `course-${Date.now()}`,
     completedLessons: Number(course.completedLessons) || 0,
     totalLessons: Number(course.totalLessons) || 0,
-    status: 'in-progress',
+    status: Number(course.completedLessons) >= Number(course.totalLessons) ? 'completed' : 'in-progress',
     createdAt: new Date().toISOString(),
   }]);
 
