@@ -1,6 +1,6 @@
 # 🗓️ My Planner App
 
-> A personal daily planner with timetable, checklist, and progress tracking — built with React. Designed for students who want to stay on top of college, placements, fitness, and daily goals.
+> A personal planner with a timetable, checklist, progress tracking, and a course-learning dashboard. Track study sessions, lesson completion, coding practice, and yearly learning history.
 
 [![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Visit_App-00E5A0?style=for-the-badge)](https://my-planner-xi-three.vercel.app/)
 [![React](https://img.shields.io/badge/React-18.2.0-61DAFB?style=for-the-badge&logo=react)](https://reactjs.org/)
@@ -39,7 +39,7 @@
 ## 🛠️ Tech Stack
 
 - **Frontend** — React 18, CSS3
-- **Storage** — localStorage (no backend needed)
+- **Current storage** — Browser localStorage (this version is device/browser-specific; cloud sync is not implemented yet)
 - **Notifications** — Web Notifications API
 - **Deployment** — Vercel
 - **PWA** — Web App Manifest for mobile install
