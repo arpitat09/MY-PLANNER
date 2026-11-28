@@ -1,6 +1,6 @@
 # 🗓️ My Planner App
 
-> A personal daily planner with timetable, checklist, and progress tracking — built with React. Designed for students who want to stay on top of college, placements, fitness, and daily goals.
+> A personal planner with a timetable, checklist, progress tracking, and a course-learning dashboard. Track study sessions, lesson completion, coding practice, and yearly learning history.
 
 [![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Visit_App-00E5A0?style=for-the-badge)](https://my-planner-xi-three.vercel.app/)
 [![React](https://img.shields.io/badge/React-18.2.0-61DAFB?style=for-the-badge&logo=react)](https://reactjs.org/)
@@ -28,6 +28,9 @@
 - ✅ **Checklist** — Daily habit tracker with animated progress bar
 - ➕ **Add Tasks** — Custom tasks with colour picker, time, category, and alarms
 - 📊 **Progress Tracker** — Stats, completion percentage, and weekly overview
+- 🎓 **Course Tracker** — Manage courses, lesson totals, completion percentage, and target dates
+- 📝 **Study Sessions** — Log study time, lessons completed, coding problems, topics, and notes
+- 📅 **Yearly Learning History** — Review annual totals, month-by-month study time, and individual sessions
 - 🔔 **Browser Notifications** — Alarm reminders for your tasks
 - 💾 **Auto Save** — All data saved automatically with localStorage
 - 🔄 **Daily Reset** — Checklist resets fresh every morning automatically
@@ -39,7 +42,7 @@
 ## 🛠️ Tech Stack
 
 - **Frontend** — React 18, CSS3
-- **Storage** — localStorage (no backend needed)
+- **Current storage** — Browser localStorage (this version is device/browser-specific; cloud sync is not implemented yet)
 - **Notifications** — Web Notifications API
 - **Deployment** — Vercel
 - **PWA** — Web App Manifest for mobile install
@@ -94,7 +97,9 @@ my-planner-app/
 │   │   ├── AddTask.js         # Add custom tasks and checklist items
 │   │   ├── AddTask.css
 │   │   ├── Progress.js        # Stats and weekly overview
-│   │   └── Progress.css
+│   │   ├── Progress.css
+│   │   ├── CourseTracker.js   # Courses, study logs, and yearly analytics
+│   │   └── CourseTracker.css
 │   └── utils/
 │       ├── data.js            # Default tasks and checklist data
 │       └── storage.js         # localStorage hooks and alarm utility
