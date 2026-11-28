@@ -46,6 +46,12 @@ export default function CourseTracker({
   const yearMinutes = yearLogs.reduce((sum, log) => sum + (Number(log.minutes) || 0), 0);
   const yearLessons = yearLogs.reduce((sum, log) => sum + (Number(log.lessonsCompleted) || 0), 0);
   const yearProblems = yearLogs.reduce((sum, log) => sum + (Number(log.problemsSolved) || 0), 0);
+  const activeStudyDays = new Set(yearLogs.map(log => log.date)).size;
+  const monthlyMinutes = Array.from({ length: 12 }, (_, month) => yearLogs
+    .filter(log => Number(log.date.slice(5, 7)) === month + 1)
+    .reduce((sum, log) => sum + (Number(log.minutes) || 0), 0));
+  const maxMonthlyMinutes = Math.max(60, ...monthlyMinutes);
+  const yearOptions = Array.from({ length: 9 }, (_, index) => new Date().getFullYear() - 3 + index);
   const activeCourses = courses.filter(course => course.status !== 'completed').length;
   const completedCourses = courses.filter(course => course.status === 'completed').length;
 
@@ -110,6 +116,11 @@ export default function CourseTracker({
           <span className="learning-stat-label">Problems solved</span>
           <strong>{yearProblems}</strong>
           <span className="learning-stat-foot">Coding practice logged</span>
+        </div>
+        <div className="learning-stat-card">
+          <span className="learning-stat-label">Active study days</span>
+          <strong>{activeStudyDays}</strong>
+          <span className="learning-stat-foot">Days with a recorded session</span>
         </div>
         <div className="learning-stat-card">
           <span className="learning-stat-label">Courses completed</span>
@@ -217,11 +228,24 @@ export default function CourseTracker({
         </form>
       )}
 
+      <div className="learning-history-card learning-month-card">
+        <div className="learning-history-header"><div><h3>Month-by-month activity</h3><p>Study time recorded in {selectedYear}.</p></div></div>
+        <div className="learning-month-list">
+          {monthlyMinutes.map((minutes, month) => (
+            <div className="learning-month-row" key={month}>
+              <span>{new Date(Number(selectedYear), month, 1).toLocaleDateString('en-IN', { month: 'short' })}</span>
+              <div className="learning-month-track"><div style={{ width: `${minutes ? Math.max(2, minutes / maxMonthlyMinutes * 100) : 0}%` }} /></div>
+              <strong>{minutes ? `${formatHours(minutes)}h` : '—'}</strong>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div className="learning-history-card">
         <div className="learning-history-header">
           <div><h3>Yearly learning history</h3><p>Your recorded activity, year by year.</p></div>
           <select aria-label="Select year" value={selectedYear} onChange={e => onYearChange(Number(e.target.value))}>
-            {[2025, 2026, 2027, 2028].map(year => <option key={year} value={year}>{year}</option>)}
+            {yearOptions.map(year => <option key={year} value={year}>{year}</option>)}
           </select>
         </div>
         {yearLogs.length === 0 ? (
@@ -245,7 +269,7 @@ export default function CourseTracker({
         )}
         <div className="learning-history-footer">
           <span>{yearLogs.length} sessions</span>
-          <span>{formatHours(yearMinutes)} study hours · {yearLessons} lessons · {yearProblems} problems</span>
+          <span>{formatHours(yearMinutes)} study hours · {yearLessons} lessons · {yearProblems} problems · {activeStudyDays} days
         </div>
       </div>
       <p className="learning-local-note">This first version saves your tracker in this browser on this device. Cloud sync and account backup are the next development stage.</p>
